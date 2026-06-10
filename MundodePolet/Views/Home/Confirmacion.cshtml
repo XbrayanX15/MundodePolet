@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Confirmación de Solicitud";
+}
+
+<div class="container py-5 text-center min-vh-75 d-flex flex-column justify-content-center align-items-center">
+    <div class="card border-0 shadow-lg rounded-4 p-5" style="max-width: 600px; width: 100%;">
+        <div class="mb-4">
+            <div class="bg-success text-white rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm" style="width: 100px; height: 100px; font-size: 3rem;">
+                ✅
+            </div>
+        </div>
+        <h1 class="display-5 fw-bold text-success mb-3 logo-font">¡Solicitud Enviada!</h1>
+        <p class="lead text-muted mb-2">
+            Hemos recibido tu información correctamente.
+        </p>
+        <p class="text-muted mb-5">
+            Nuestro equipo se pondrá en contacto contigo a la brevedad a través del número telefónico que proporcionaste para confirmar los detalles.
+        </p>
+
+        <div>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                ⬅️ Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+﻿@model IEnumerable<MundodePolet.Models.Cita>
+
+@{
+    ViewData["Title"] = "Gestión de Citas";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <!-- Encabezado de la sección -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0 text-primary">Gestión de Citas</h2>
+            <p class="text-muted">Administra los próximos eventos y reservaciones del salón.</p>
+        </div>
+        <div>
+            <a asp-action="Create" class="btn btn-primary shadow-sm rounded-pill px-4">
+                ➕ Agendar Nueva Cita
+            </a>
+        </div>
+    </div>
+
+    <!-- Tarjeta que contiene la tabla -->
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="px-4 py-3 text-secondary">Cliente</th>
+                            <th class="py-3 text-secondary">Servicio / Paquete</th>
+                            <th class="py-3 text-secondary">Fecha del Evento</th>
+                            <th class="py-3 text-secondary">Estado</th>
+                            <th class="py-3 text-secondary text-end px-4">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-top-0">
+                        @foreach (var item in Model) {
+                            <tr>
+                                <td class="px-4 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px; font-weight: bold;">
+                                            @((item.Cliente?.Nombre?.Length > 0 ? item.Cliente.Nombre.Substring(0, 1).ToUpper() : "C"))
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-semibold">@item.Cliente?.Nombre</h6>
+                                            <small class="text-muted text-truncate" style="max-width: 150px; display: inline-block;">
+                                                @item.DescripcionCliente
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-3">
+                                    <span class="fw-medium">@item.Servicio?.Nombre</span>
+                                </td>
+                                <td class="py-3">
+                                    @if(item.Horario != null) {
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold text-dark">@item.Horario.Fecha.ToString("dd/MM/yyyy")</span>
+                                            <small class="text-muted">@item.Horario.HoraInicio - @item.Horario.HoraFin</small>
+                                        </div>
+                                    } else {
+                                        <span class="text-muted">Sin definir</span>
+                                    }
+                                </td>
+                                <td class="py-3">
+                                    @{
+                                        var badgeClass = "bg-secondary";
+                                        var estado = item.Estado?.ToLower() ?? "";
+
+                                        if (estado.Contains("confirmada") || estado.Contains("pagado") || estado.Contains("completada")) { badgeClass = "bg-success"; }
+                                        else if (estado.Contains("pendiente")) { badgeClass = "bg-warning text-dark"; }
+                                        else if (estado.Contains("cancelada") || estado.Contains("rechazada")) { badgeClass = "bg-danger"; }
+                                    }
+                                    <span class="badge @badgeClass rounded-pill px-3 py-2">
+                                        @(string.IsNullOrEmpty(item.Estado) ? "Desconocido" : item.Estado)
+                                    </span>
+                                </td>
+                                <td class="py-3 text-end px-4">
+                                    <div class="btn-group shadow-sm" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="Ver Detalles">
+                                            👁️
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="Editar">
+                                            ✏️
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                            🗑️
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <h5 class="text-muted">Aún no hay citas registradas.</h5>
+                    <p class="text-muted mb-0">Comienza agregando un nuevo evento o cita para verla aquí.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Importar fuente personalizada Naughty Monster */
+@font-face {
+    font-family: 'NaughtyMonster';
+    src: url('../fonds/naughty-monster.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.logo-font {
+    font-family: 'NaughtyMonster', cursive, sans-serif !important;
+    letter-spacing: 2px;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+/* Custom Styles for Mundo de Polet */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 0 !important; /* Override template default */
+}
+
+.custom-nav-link {
+    transition: color 0.3s ease;
+}
+
+.custom-nav-link:hover {
+    color: #0d6efd !important;
+}
+
+.custom-hover {
+    transition: opacity 0.3s ease;
+}
+
+.custom-hover:hover {
+    opacity: 1 !important;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 100px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.feature-icon-container {
+    width: 80px;
+    height: 80px;
+    background-color: #e7f1ff;
+    color: #0d6efd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem auto;
+}

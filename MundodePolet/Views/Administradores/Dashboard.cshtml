@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml"; 
+}
+
+<!-- Tarjetas de Resumen -->
+<div class="row g-4 mb-4">
+    <!-- Tarjeta 1 -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 bg-primary text-white position-relative overflow-hidden">
+            <div class="card-body p-4 position-relative" style="z-index: 2;">
+                <h6 class="mb-2 fw-medium opacity-75">Nuevas Solicitudes (Por Confirmar)</h6>
+                <h2 class="display-4 fw-bold mb-0">5</h2>
+            </div>
+            <div class="position-absolute opacity-25" style="top: 10px; right: 20px; font-size: 5rem; z-index: 1;">
+                🔔
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 bg-info text-white position-relative overflow-hidden">
+            <div class="card-body p-4 position-relative" style="z-index: 2;">
+                <h6 class="mb-2 fw-medium opacity-75">Recorridos Agendados</h6>
+                <h2 class="display-4 fw-bold mb-0">3</h2>
+            </div>
+            <div class="position-absolute opacity-25" style="top: 10px; right: 20px; font-size: 5rem; z-index: 1;">
+                👀
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 bg-success text-white position-relative overflow-hidden">
+            <div class="card-body p-4 position-relative" style="z-index: 2;">
+                <h6 class="mb-2 fw-medium opacity-75">Eventos Confirmados / Semanales</h6>
+                <h2 class="display-4 fw-bold mb-0">12</h2>
+            </div>
+            <div class="position-absolute opacity-25" style="top: 10px; right: 20px; font-size: 5rem; z-index: 1;">
+                🎉
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Accesos Rápidos -->
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h5 class="fw-bold text-dark mb-0">Atajos de Sistema</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-grid gap-3">
+                    <a href="/Citas" class="btn btn-outline-primary py-3 text-start fw-bold shadow-sm rounded-3">
+                        📋 Aprobar / Gestionar Citas
+                    </a>
+                    <a href="/Servicios" class="btn btn-outline-dark py-3 text-start fw-bold shadow-sm rounded-3">
+                        🎁 Editar Catálogo de Paquetes
+                    </a>
+                    <a href="/Horarios" class="btn btn-outline-dark py-3 text-start fw-bold shadow-sm rounded-3">
+                        🕒 Configurar Disponibilidad (Horarios)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Últimos Movimientos -->
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-dark mb-0">Últimas Solicitudes (Simuladas)</h5>
+                <a href="/Citas" class="btn btn-sm btn-light rounded-pill">Ver todas</a>
+            </div>
+            <div class="card-body p-4">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item px-0 py-3 border-bottom border-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-bold text-primary">Juan Pérez</h6>
+                                <small class="text-muted">Busca: Paquete Premium - 50 personas</small>
+                            </div>
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2 shadow-sm">Pendiente Confirmar</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item px-0 py-3 border-bottom border-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-bold text-info">María Gómez</h6>
+                                <small class="text-muted">Visita guiada al salón</small>
+                            </div>
+                            <span class="badge bg-info text-white rounded-pill px-3 py-2 shadow-sm">Recorrido Físico</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item px-0 py-3 border-bottom-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-bold text-success">Carlos Ruiz</h6>
+                                <small class="text-muted">Cumpleaños 5 años (Paquete Medio)</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill px-3 py-2 shadow-sm">Confirmado (Pagado)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

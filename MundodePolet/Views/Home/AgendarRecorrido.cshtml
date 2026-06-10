@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Agendar Recorrido";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-info text-white p-4 text-center">
+                    <h2 class="fw-bold mb-0 logo-font">👀 Agendar Recorrido</h2>
+                    <p class="mb-0 opacity-75">Ven a conocer nuestras instalaciones. Déjanos tus datos.</p>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-controller="Home" asp-action="Confirmacion" method="get">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6 form-floating mb-3">
+                                <input type="text" class="form-control rounded-3" id="nombre" name="nombre" placeholder="Nombre completo" required>
+                                <label for="nombre" class="ms-2">Nombre Completo</label>
+                            </div>
+                            <div class="col-md-6 form-floating mb-3">
+                                <input type="tel" class="form-control rounded-3" id="telefono" name="telefono" placeholder="Teléfono" required>
+                                <label for="telefono" class="ms-2">Teléfono / WhatsApp</label>
+                            </div>
+                            <div class="col-md-6 form-floating mb-3">
+                                <input type="date" class="form-control rounded-3" id="fecha" name="fecha" required>
+                                <label for="fecha" class="ms-2">Fecha de Visita</label>
+                            </div>
+                            <div class="col-md-6 form-floating mb-3">
+                                <input type="time" class="form-control rounded-3" id="horario" name="horario" required>
+                                <label for="horario" class="ms-2">Horario Preferido</label>
+                            </div>
+                            <div class="col-12 form-floating mb-3">
+                                <textarea class="form-control rounded-3" id="descripcion" name="descripcion" style="height: 100px" placeholder="Ej. Busco salón para 50 personas" required></textarea>
+                                <label for="descripcion" class="ms-2">Descripción breve (Qué buscas para tu evento)</label>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-info btn-lg rounded-pill fw-bold text-white shadow-sm py-3">
+                                Enviar Solicitud de Visita 🚀
+                            </button>
+                        </div>
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Nos pondremos en contacto contigo confirmar la cita para el recorrido.</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

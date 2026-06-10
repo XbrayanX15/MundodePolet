@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="hero-section text-center py-5">
+    <div class="container py-5">
+        <div class="mb-4">
+            <img src="~/img/logo.jfif" alt="Logo Mundo de Polet" class="img-fluid rounded-circle shadow-lg" style="max-height: 2000px; width: 200px; object-fit: cover; border: 2px solid white;" />
+        </div>
+        <h1 class="display-4 fw-bold text-dark mb-4 logo-font">El Mundo de Polet 🎈</h1>
+        <p class="lead text-muted mb-5 w-75 mx-auto">
+            En <strong>Mundo de Polet</strong> creamos celebraciones inolvidables para los más pequeños. 
+            Contamos con las mejores instalaciones, juegos y shows en vivo para que tu fiesta sea espectacular.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-action="AgendarRecorrido" class="btn btn-outline-primary btn-lg rounded-pill px-4 py-3 bg-white shadow-sm">
+                👀 Agendar Recorrido
+            </a>
+            <a asp-action="ApartarFecha" class="btn btn-primary btn-lg rounded-pill px-4 py-3 shadow">
+                📅 Apartar Fecha
+            </a>
+            <a href="#paquetes" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-3">
+                Ver Paquetes
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 my-5">
+    <div class="row text-center">
+        <div class="col-12 mb-5">
+            <h2 class="fw-bold">¿Por qué elegirnos?</h2>
+            <p class="text-muted">Nos encargamos de todo para que tú solo disfrutes.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 text-center">
+        <!-- Característica 1 -->
+        <div class="col-md-4">
+            <div class="card border-0 h-100 shadow-sm rounded-4 p-4">
+                <div class="feature-icon-container">
+                    🎭
+                </div>
+                <h4 class="fw-bold">Shows Increíbles</h4>
+                <p class="text-muted mb-0">Contamos con los personajes favoritos de los niños y espectáculos de primer nivel.</p>
+            </div>
+        </div>
+
+        <!-- Característica 2 -->
+        <div class="col-md-4">
+            <div class="card border-0 h-100 shadow-sm rounded-4 p-4">
+                <div class="feature-icon-container">
+                    🏰
+                </div>
+                <h4 class="fw-bold">Instalaciones de Lujo</h4>
+                <p class="text-muted mb-0">Juegos infantiles, áreas seguras y espacios cómodos para todos tus invitados.</p>
+            </div>
+        </div>
+
+        <!-- Característica 3 -->
+        <div class="col-md-4">
+            <div class="card border-0 h-100 shadow-sm rounded-4 p-4">
+                <div class="feature-icon-container">
+                    🍕
+                </div>
+                <h4 class="fw-bold">Banquete Completo</h4>
+                <p class="text-muted mb-0">Menús deliciosos y variados, pensados tanto para niños como adultos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================== -->
+<!-- SECCIÓN DE PAQUETES (IFRAME) -->
+<!-- ============================================== -->
+<div id="paquetes" class="container-fluid bg-light py-5">
+    <div class="container text-center mb-4">
+        <h2 class="fw-bold">Nuestros Paquetes</h2>
+        <p class="text-muted">Elige el plan ideal para tu evento.</p>
+    </div>
+
+    <div class="container">
+        <!-- Iframe sin bordes que carga la vista de Servicios (Paquetes) -->
+        <iframe src="/Home/Servicios" width="100%" height="800px" style="border:none; border-radius: 15px; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05);"></iframe>
+    </div>
+</div>
+<!-- ============================================== -->
+
+<!-- Llamado a la acción -->
+<div class="bg-primary text-white py-5 text-center mt-5">
+    <div class="container py-4">
+        <h2 class="fw-bold mb-3">¿Listo para celebrar el mejor evento?</h2>
+        <p class="lead mb-4 opacity-75">Conoce nuestras instalaciones o asegura tu fecha antes de que se agoten nuestros espacios.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-action="AgendarRecorrido" class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                👀 Agendar Recorrido
+            </a>
+            <a asp-action="ApartarFecha" class="btn btn-light btn-lg rounded-pill px-5 text-primary fw-bold shadow-sm">
+                Apartar Fecha 🚀
+            </a>
+        </div>
+    </div>
+</div>

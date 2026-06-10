@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Nuestros Paquetes";
+    Layout = null; // Quitamos el layout para que se vea limpio dentro del iframe
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paquetes - Mundo de Polet</title>
+    <!-- Incluimos Bootstrap solo para esta vista que irá en el iframe -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body { background-color: transparent; }
+        .paquete-card { transition: transform 0.3s ease; }
+        .paquete-card:hover { transform: translateY(-10px); }
+    </style>
+</head>
+<body class="py-4">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            <!-- Paquete Básico -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm paquete-card rounded-4 overflow-hidden bg-white">
+                    <div class="p-3">
+                        <img src="~/img/Basico.jpeg" class="img-fluid rounded-3" alt="Paquete Básico" style="width: 100%; object-fit: contain;" />
+                    </div>
+                    <div class="card-body p-4 text-center d-flex flex-column pt-0">
+                        <h4 class="fw-bold mb-3 text-primary">Paquete Básico</h4>
+                        <p class="text-muted small mb-4">Revisa todos los beneficios incluidos en la imagen superior.</p>
+                        <!-- Como está en un iframe, target="_parent" navegará en la página principal (Index) -->
+                        <a href="/Home/ApartarFecha" target="_parent" class="btn btn-outline-primary w-100 rounded-pill fw-bold mt-auto shadow-sm">📅 Elegir este Paquete</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paquete Medio (Destacado) -->
+            <div class="col-md-4">
+                <div class="card h-100 border-primary shadow paquete-card rounded-4 overflow-hidden position-relative bg-white" style="border-width: 2px;">
+                    <div class="position-absolute top-0 end-0 bg-warning text-dark px-3 py-1 rounded-bottom-start fw-bold shadow-sm" style="z-index: 10;">
+                        Popular ⭐
+                    </div>
+                    <div class="p-3">
+                        <img src="~/img/Medio.jpeg" class="img-fluid rounded-3" alt="Paquete Medio" style="width: 100%; object-fit: contain;" />
+                    </div>
+                    <div class="card-body p-4 text-center d-flex flex-column pt-0">
+                        <h4 class="fw-bold mb-3 text-primary">Paquete Medio</h4>
+                        <p class="text-muted small mb-4">Revisa todos los beneficios incluidos en la imagen superior.</p>
+                        <a href="/Home/ApartarFecha" target="_parent" class="btn btn-primary w-100 rounded-pill fw-bold shadow-sm mt-auto">📅 Elegir este Paquete</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paquete Premium -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm paquete-card rounded-4 overflow-hidden bg-white">
+                    <div class="p-3">
+                        <img src="~/img/Premium.jpeg" class="img-fluid rounded-3" alt="Paquete Premium" style="width: 100%; object-fit: contain;" />
+                    </div>
+                    <div class="card-body p-4 text-center d-flex flex-column pt-0">
+                        <h4 class="fw-bold mb-3 text-dark">Paquete Premium</h4>
+                        <p class="text-muted small mb-4">Revisa todos los beneficios incluidos en la imagen superior.</p>
+                        <a href="/Home/ApartarFecha" target="_parent" class="btn btn-outline-dark w-100 rounded-pill fw-bold mt-auto shadow-sm">📅 Elegir este Paquete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
